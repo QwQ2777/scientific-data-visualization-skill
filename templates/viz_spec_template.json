@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "description": "Declarative publication-grade visualization specification for scripts/viz_engine.py.",
+  "figure_id": "fig1_main",
+  "figure_title": "Summary of Primary Scientific Measurements and Associations",
+  "seed": 42,
+  "journal_preset": "nature_double",
+  "dpi": 300,
+  "formats": ["png", "pdf", "svg"],
+  "emit_grayscale_preview": true,
+  "layout": {"rows": 1, "cols": 2, "height_mm": 92.0},
+  "source": {
+    "type": "sqlite",
+    "db_path": "/input/example.db",
+    "query": "SELECT * FROM measurements",
+    "numeric_columns": ["outcome_y", "predictor_x"],
+    "categorical_columns": ["group_label"]
+  },
+  "units": {
+    "outcome_y": "MPa",
+    "predictor_x": "kg/m^3"
+  },
+  "preprocessing": {
+    "duplicate_policy": "keep_all_with_note"
+  },
+  "panels": [
+    {
+      "panel_id": "A",
+      "chart_type": "group_distribution",
+      "title": "Outcome distribution across experimental groups",
+      "x": "group_label",
+      "y": "outcome_y",
+      "palette": "okabe_ito",
+      "error_bar_type": "ci95",
+      "show_raw_points": true,
+      "annotate_stats": true,
+      "selection_rationale": "Box + raw points + mean 95% CI shows full distribution, skewness, and outliers across groups.",
+      "rejected_alternatives": ["Bar-of-means-only (hides distribution shape and outliers)", "Pie chart (invalid for continuous distributions)"]
+    },
+    {
+      "panel_id": "B",
+      "chart_type": "scatter_regression",
+      "title": "Association between predictor and outcome",
+      "x": "predictor_x",
+      "y": "outcome_y",
+      "hue": "group_label",
+      "palette": "okabe_ito",
+      "show_regression_line": true,
+      "show_ci_band": true,
+      "annotate_stats": true,
+      "selection_rationale": "Scatter with double-encoded hue+shape and OLS 95% confidence band shows linearity, subgroup separation, and uncertainty.",
+      "rejected_alternatives": ["Binned bar chart (destroys continuous resolution)"]
+    }
+  ]
+}

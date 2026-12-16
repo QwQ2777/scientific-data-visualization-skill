@@ -1,0 +1,74 @@
+{
+  "_notice": "SYNTHETIC EXAMPLE ONLY — NOT FORMAL BENCHMARK DATA",
+  "schema_version": "1.0",
+  "figure_id": "fig1_synthetic_overview",
+  "figure_title": "Synthetic Multi-Panel Scientific Visualization Example",
+  "seed": 42,
+  "journal_preset": "nature_double",
+  "dpi": 300,
+  "formats": ["png", "pdf", "svg"],
+  "emit_grayscale_preview": true,
+  "layout": {"rows": 2, "cols": 2, "height_mm": 155.0},
+  "source": {
+    "type": "csv",
+    "path": "examples/synthetic_viz_case/synthetic_viz_data.csv",
+    "numeric_columns": ["time_day", "predictor_x", "outcome_y", "secondary_z"],
+    "categorical_columns": ["sample_id", "group_name", "grade"]
+  },
+  "units": {
+    "time_day": "days",
+    "predictor_x": "mmol/L",
+    "outcome_y": "MPa",
+    "secondary_z": "mg/L"
+  },
+  "preprocessing": {
+    "duplicate_policy": "keep_all_with_note"
+  },
+  "panels": [
+    {
+      "panel_id": "A",
+      "chart_type": "group_distribution",
+      "title": "Outcome distribution by group",
+      "x": "group_name",
+      "y": "outcome_y",
+      "order": ["Control", "Treatment_A", "Treatment_B"],
+      "palette": "okabe_ito",
+      "error_bar_type": "ci95",
+      "show_raw_points": true,
+      "annotate_stats": true,
+      "selection_rationale": "Box + raw points + 95% CI shows distribution, outlier in Treatment_A, and group uncertainty.",
+      "rejected_alternatives": ["Bar-of-means-only hides outlier and skewness"]
+    },
+    {
+      "panel_id": "B",
+      "chart_type": "scatter_regression",
+      "title": "Outcome vs. predictor with OLS 95% CI",
+      "x": "predictor_x",
+      "y": "outcome_y",
+      "hue": "group_name",
+      "palette": "okabe_ito",
+      "show_regression_line": true,
+      "show_ci_band": true,
+      "annotate_stats": true,
+      "selection_rationale": "Double-encoded scatter (color + shape) preserves continuous association and subgroup separation."
+    },
+    {
+      "panel_id": "C",
+      "chart_type": "correlation_heatmap",
+      "title": "Pairwise Spearman correlation matrix",
+      "columns": ["time_day", "predictor_x", "outcome_y", "secondary_z"],
+      "method": "spearman",
+      "cmap": "RdBu_r",
+      "selection_rationale": "Symmetric diverging colormap [-1, 1] with adaptive-contrast numeric labels."
+    },
+    {
+      "panel_id": "D",
+      "chart_type": "stacked_composition",
+      "title": "Grade composition across groups",
+      "x": "group_name",
+      "stack": "grade",
+      "palette": "tol_muted",
+      "selection_rationale": "100% stacked bars with hatches replace inaccurate multi-pie comparisons."
+    }
+  ]
+}

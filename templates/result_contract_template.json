@@ -1,0 +1,35 @@
+{
+  "case_id": "<EXACT case_id FROM /input/case.json>",
+  "status": "completed",
+  "summary": "Concise summary of generated publication-grade figures, chart-selection rationale, visual encodings, export formats, and 10-invariant verification status.",
+  "output_contract_note": "Include EVERY field declared in /input/case.json -> output_contract at top level alongside these provenance fields.",
+  "figures": [
+    {
+      "figure_id": "fig1_main",
+      "png_path": "/app/output/fig1_main.png",
+      "pdf_path": "/app/output/fig1_main.pdf",
+      "svg_path": "/app/output/fig1_main.svg",
+      "grayscale_preview_path": "/app/output/fig1_main_grayscale_preview.png",
+      "dpi": 300,
+      "journal_preset": "nature_double",
+      "caption_md": "/app/output/captions.md"
+    }
+  ],
+  "sources": [
+    {"path": "/input/<data_or_sqlite_file>", "sha256": "<SHA-256>", "role": "raw_input_source"}
+  ],
+  "change_records": {
+    "viz_spec": "/app/work/viz_spec.json",
+    "figure_manifest": "/app/output/figure_manifest.json",
+    "exceptions_json": "/app/output/exceptions.json"
+  },
+  "uncertainty": [
+    "List any missing values omitted from specific panels, unspecified units, small-n caveats, high-cardinality tail groupings, or CJK font fallbacks."
+  ],
+  "verification": {
+    "overall_status": "PASS",
+    "passed_checks": 10,
+    "total_checks": 10,
+    "verification_report": "/app/output/verification_report.json"
+  }
+}
