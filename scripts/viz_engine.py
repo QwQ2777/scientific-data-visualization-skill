@@ -616,7 +616,9 @@ def render_figure(spec_path: Path, out_dir: Path, work_dir: Path) -> Dict[str, A
                     p_man["colors_used"].append(col_hex)
                     p_man["markers_used"].append(mk)
                     ax.scatter(sub_x, sub_y, color=col_hex, marker=mk, s=22, alpha=0.72, edgecolors="white", linewidths=0.35, label=f"{hv} (n={len(sub_x)})")
-                ax.legend(frameon=True, framealpha=0.88, edgecolor="#cccccc", loc="best")
+                reg_preview = compute_corr_ols(xs_all, ys_all)
+                leg_loc = "lower right" if (reg_preview.get("slope", 1.0) >= 0) else "lower left"
+                ax.legend(frameon=True, framealpha=0.90, edgecolor="#cccccc", loc=leg_loc)
                 p_man["double_encoded"] = True
             else:
                 p_man["colors_used"].append(colors[0])
@@ -830,9 +832,9 @@ def render_figure(spec_path: Path, out_dir: Path, work_dir: Path) -> Dict[str, A
             caption_parts.append(f"({pid}) Trend of {yl} across {xl} (n={len(valid)}); shaded bands show {error_bar_label(eb_type)}.")
 
         if pcfg.get("title"):
-            ax.set_title(pcfg["title"], pad=8)
+            ax.set_title(pcfg["title"], loc="left", pad=8)
         if n_panels > 1 or pcfg.get("show_panel_label", True):
-            ax.text(-0.18, 1.11, pid, transform=ax.transAxes, fontsize=preset["panel_label_pt"], fontweight="bold", va="top", ha="left")
+            ax.text(-0.04, 1.03, pid, transform=ax.transAxes, fontsize=preset["panel_label_pt"], fontweight="bold", va="bottom", ha="right")
         panel_manifests.append(p_man)
 
     # Hide any unused subplot slots
